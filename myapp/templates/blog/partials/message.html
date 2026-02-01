@@ -1,0 +1,8 @@
+{% if messages %}
+{% for message in messages %}
+<div {% if message.tags %} class="alert alert-{{message.tags}} alert-dismissible my-2 col-md-12" {% endif %}>
+  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  {{message}}
+</div>
+{% endfor %}
+{% endif %}

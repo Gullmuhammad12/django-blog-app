@@ -1,0 +1,8 @@
+*{
+    font-family: 'Courier New', Courier, monospace;
+    padding: 0;
+    margin: 0;
+}.nav-link.active {
+  font-weight: 600;
+  color: #0d6efd !important;
+}

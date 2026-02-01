@@ -1,0 +1,53 @@
+{% extends "blog/main/base.html" %}
+{% load static %}
+{% block content %}
+    {% include "blog/partials/message.html" %}
+
+<div class="row my-5">
+
+    <div class="col-md-3 ">
+        <div class="card p-1 shadow">
+            <div class="card-body text-center">
+                <strong>{{user.username}}</strong>
+            </div>
+        </div>
+        
+<a href="{% url 'add-post' %}" class="btn btn-dark mt-2">Add Post</a>
+    </div>
+    <div class="col-md-9">
+        <table class="table shadow ">
+                {% if post %}
+  <thead>
+    <tr>
+      <th scope="col">POST TITLE</th>
+      <th scope="col">DETAILS</th>
+      <th scope="col">ACTION</th>
+    </tr>
+  </thead>
+  <tbody>
+
+{% for posts in post %}
+    <tr>
+      <td>{{posts.title}}</td>
+      <td>{{posts.description}}</td>
+      <td><a href="{% url 'update-post' posts.id %}" class="btn btn-sm btn-success mb-2">Edit</a>
+        <form action="{% url 'delete-post' posts.id %}" method="post">{% csrf_token %}
+    <input type="submit" value="Delete" class=" btn-sm btn btn-dark">
+</form>
+    </td>
+
+    </tr>
+    {% endfor %}
+{% else %}
+<tr>
+        <td class="3 " >
+            <p class="alert alert-danger text-dark">NO DATA HERE..<p></p>
+        </td>
+    </tr>
+{% endif %}
+  </tbody>
+</table>
+    </div>
+</div>
+        
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends "blog/main/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class='row'>
+
+     <div class="col-sm-12">
+        <div class="col-8 mx-auto">
+        {% include "blog/partials/message.html" %}
+        </div>
+    </div>
+
+
+{% if post %}
+{% for posts in post %}
+    <div class="mt-4 p-5  rounded shadow col-md-8 mx-auto">
+  <h1>{{posts.title}}</h1>
+  <p>{{posts.description}}</p>
+</div>
+{% endfor %}
+{% else %}
+<p>data found data<p>
+{% endif %}
+</div>
+
+
+{% endblock content %}
